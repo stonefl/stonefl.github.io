@@ -97,13 +97,9 @@
   
   <meta property="og:type" content="website" />
   
-  {% if page.id %}
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-  {% else %}
-  <meta property="og:url" content="{{ site.url }}{{ page.url | remove: '/index.html' | remove: '.html' }}" />
-  <link rel="canonical" href="{{ site.url }}{{ page.url | remove: '/index.html' | remove: '.html' }}" />
-  {% endif %}
+  {% assign canonical_url = page.url | replace: 'index.html', '' | prepend: site.url %}
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
   
   {% if page.thumbnail %}
   <meta property="og:image" content="{{ site.url }}{{ page.thumbnail }}" />

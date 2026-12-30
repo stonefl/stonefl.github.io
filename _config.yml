@@ -120,6 +120,11 @@ exclude:
   - README.md
   - CNAME
   - Vagrantfile
+  - .github
+  - .vscode
+  - .wibey
+  - .bundle
+  - vendor
 
 # prose.io config
 prose:
@@ -194,6 +199,6 @@ prose:
            - name: "Python"
              value: "Python"
           alterable: true
-gems:
+plugins:
   - jekyll-paginate
 
